@@ -91,6 +91,21 @@ test("normal castling relocates both king and rook", () => {
   assert.equal(next.board[5][0], 9);
 });
 
+test("super-castling near the edge ignores destinations outside the board", () => {
+  const s = state();
+  s.board = emptyBoard();
+  s.board[6][1] = 11;
+  s.board[7][1] = 9;
+  s.board[0][7] = 5;
+  s.castling.canWhiteCastleKingside = false;
+  s.castling.canWhiteCastleQueenside = false;
+  s.abilities = { canSuperCastle: true };
+
+  const moves = engine.generateMoves(engine.normalizeState(s));
+  assert(moves.every(m => m.endingFile >= 0 && m.endingFile < 8 && m.endingRank >= 0 && m.endingRank < 8));
+  assert(!moves.some(m => m.startingFile === 6 && m.startingRank === 1 && m.endingFile === 8));
+});
+
 test("nukes use the game's cross-shaped blast area", () => {
   const area = engine.nukedSquares(3, 3);
   assert.equal(area.length, 25);

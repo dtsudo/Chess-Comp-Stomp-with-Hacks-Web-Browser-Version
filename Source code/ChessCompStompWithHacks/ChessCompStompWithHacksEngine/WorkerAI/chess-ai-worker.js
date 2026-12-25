@@ -277,16 +277,18 @@
               x += df; y += dr; count++;
               if (!inside(x, y)) break;
               if (s.board[x][y] === pieceFor(3, side)) {
-                if (count !== 1 || s.board[f + 2 * df][r + 2 * dr] === P.E) {
+                const targetFile = f + 2 * df, targetRank = r + 2 * dr;
+                if (inside(targetFile, targetRank) &&
+                    (count !== 1 || s.board[targetFile][targetRank] === P.E)) {
                   const ib = cloneBoard(s.board); ib[f][r] = P.E; ib[f + df][r + dr] = pieceFor(5, side);
                   const nb = cloneBoard(s.board); nb[f][r] = P.E; nb[x][y] = P.E;
-                  nb[f + df][r + dr] = pieceFor(3, side); nb[f + 2 * df][r + 2 * dr] = pieceFor(5, side);
+                  nb[f + df][r + dr] = pieceFor(3, side); nb[targetFile][targetRank] = pieceFor(5, side);
                   if (!threatened(s.board, s, side, f, r) &&
                       !threatened(ib, s, side, f + df, r + dr) &&
-                      !threatened(nb, s, side, f + 2 * df, r + 2 * dr)) {
-                    if (a.hasAnyPieceCanPromote && r === (side ? 7 : 0) && r + 2 * dr === r)
-                      for (let pt = 0; pt < 4; pt++) out.push({ move: move(false, f, r, f + 2 * df, r + 2 * dr, pt), capture: false });
-                    else out.push({ move: move(false, f, r, f + 2 * df, r + 2 * dr), capture: false });
+                      !threatened(nb, s, side, targetFile, targetRank)) {
+                    if (a.hasAnyPieceCanPromote && r === (side ? 7 : 0) && targetRank === r)
+                      for (let pt = 0; pt < 4; pt++) out.push({ move: move(false, f, r, targetFile, targetRank, pt), capture: false });
+                    else out.push({ move: move(false, f, r, targetFile, targetRank), capture: false });
                   }
                 }
                 break;
