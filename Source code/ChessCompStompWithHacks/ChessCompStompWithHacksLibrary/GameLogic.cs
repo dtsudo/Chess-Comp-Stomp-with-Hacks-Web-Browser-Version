@@ -189,7 +189,6 @@ namespace ChessCompStompWithHacksLibrary
 		private bool isPromotionPanelOpen;
 
 		private IChessAI chessAI;
-		private AIPondering aiPondering;
 
 		private ComputeMoves.GameStatus gameStatus;
 		private List<DisplayMove> possibleMoves;
@@ -260,7 +259,6 @@ namespace ChessCompStompWithHacksLibrary
 			this.isPromotionPanelOpen = false;
 
 			this.chessAI = null;
-			this.aiPondering = null;
 
 			ComputeMoves.Result result = ComputeMoves.GetMoves(gameState: this.gameState);
 			this.gameStatus = result.GameStatus;
@@ -301,8 +299,6 @@ namespace ChessCompStompWithHacksLibrary
 		{
 			if (this.chessAI != null)
 				this.chessAI.CalculateBestMove(millisecondsToThink: milliseconds);
-			else if (this.aiPondering != null)
-				this.aiPondering.CalculateBestMove(millisecondsToThink: milliseconds);
 		}
 
 		private class PlayerMoveInfo
@@ -896,9 +892,6 @@ namespace ChessCompStompWithHacksLibrary
 					isFinalBattle: this.isFinalBattle);
 			}
 
-			if (this.aiPondering != null)
-				this.aiPondering.CalculateBestMove(millisecondsToThink: 5);
-						
 			bool hasPlayerJustMoved = false;
 
 			List<Objective> completedObjectives = new List<Objective>();
@@ -963,11 +956,12 @@ namespace ChessCompStompWithHacksLibrary
 				{
 					if (this.chessAI == null)
 					{
-						if (this.aiPondering != null)
-							this.chessAI = this.aiPondering.GetAIForGameState(newGameState: this.gameState);
-						else
-							this.chessAI = new CompositeAI(gameState: this.gameState, timer: this.globalState.Timer, random: this.globalState.Rng, logger: this.globalState.Logger, useDebugAI: this.globalState.UseDebugAI);
-						this.aiPondering = null;
+						this.chessAI = new TypeScriptWorkerAI(
+							gameState: this.gameState,
+							timer: this.globalState.Timer,
+							random: this.globalState.Rng,
+							logger: this.globalState.Logger,
+							useDebugAI: this.globalState.UseDebugAI);
 						this.aiElapsedTimeThinking = 0;
 					}
 
@@ -1006,8 +1000,8 @@ namespace ChessCompStompWithHacksLibrary
 								this.clickedSquare = null;
 						}
 						
+						((TypeScriptWorkerAI)this.chessAI).Release();
 						this.chessAI = null;
-						this.aiPondering = new AIPondering(gameState: this.gameState, timer: this.globalState.Timer, random: this.globalState.Rng, logger: this.globalState.Logger, useDebugAI: this.globalState.UseDebugAI);
 					}
 				}
 			}

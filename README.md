@@ -4,7 +4,15 @@ In this game, you play against the AI in a chess match. The AI has vast computat
 
 # How to execute the program
 
-Open the `Chess Comp Stomp with Hacks.html` file in a web browser.
+Serve the repository over HTTP and open `Chess Comp Stomp with Hacks.html` in a web browser. Web workers are blocked when this game is opened directly from a `file://` URL. For example, from the repository root run:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/Chess%20Comp%20Stomp%20with%20Hacks.html`.
+
+The TypeScript chess AI and its rule engine run in a dedicated web worker; their source and browser runtime are in `Source code/ChessCompStompWithHacks/ChessCompStompWithHacksEngine/WorkerAI/`.
 
 # Licensing
 
@@ -46,4 +54,4 @@ We also need the font, image, and audio files:
 
 * Copy the `Data` folder to `Source code/ChessCompStompWithHacks/bin/Debug/bridge/`
 
-Then, to run the game, simply run `Source code/ChessCompStompWithHacks/bin/Debug/bridge/Chess Comp Stomp with Hacks.html` in a web browser.
+Then serve `Source code/ChessCompStompWithHacks/bin/Debug/bridge/` over HTTP (for example, with `python3 -m http.server 8000 --directory "Source code/ChessCompStompWithHacks/bin/Debug/bridge"`) and open `http://localhost:8000/Chess%20Comp%20Stomp%20with%20Hacks.html`.

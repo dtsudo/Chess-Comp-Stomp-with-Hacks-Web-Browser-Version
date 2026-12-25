@@ -50,14 +50,11 @@
     <Compile Include="BridgeMusic.cs" />
     <Compile Include="BridgeSoundOutput.cs" />
     <Compile Include="BridgeUtil.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\AIPondering.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\AlphaBetaAI.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\CastlingUtil.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\CheckKingUnderAttack.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ChessSquare.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ChessSquarePiece.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ChessSquarePieceArray.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\CompositeAI.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ComputeMoves.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ComputeMovesBishop.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ComputeMovesKing.cs" />
@@ -67,22 +64,17 @@
     <Compile Include="ChessCompStompWithHacksEngine\ComputeMovesRook.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ComputeMovesTacticalNuke.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\DisplayMove.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\EarlyGameAI.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\GameState.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\GameStateUtil.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\Hack.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\IBoardEvaluator.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\IChessAI.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\Move.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\MoveImplementation.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\MoveNaming.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\Objective.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\ObjectiveChecker.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\OnlyPossibleMoveAI.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\RandomizedBoardEvaluator.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\RandomMoveAI.cs" />
-    <Compile Include="ChessCompStompWithHacksEngine\StandardBoardEvaluator.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\TacticalNukeUtil.cs" />
+    <Compile Include="ChessCompStompWithHacksEngine\TypeScriptWorkerAI.cs" />
     <Compile Include="ChessCompStompWithHacksEngine\UnmovedPawnsArray.cs" />
     <Compile Include="ChessCompStompWithHacksLibrary\AIHackLevelSelectionBoardPreview.cs" />
     <Compile Include="ChessCompStompWithHacksLibrary\AIHackLevelSelectionButton.cs" />
@@ -242,6 +234,20 @@
     <Compile Include="GameInitializer.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="ChessCompStompWithHacksEngine\WorkerAI\worker-host.js">
+      <TargetPath>bridge\Source code\ChessCompStompWithHacks\ChessCompStompWithHacksEngine\WorkerAI\worker-host.js</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ChessCompStompWithHacksEngine\WorkerAI\legacy-ai-adapter.js">
+      <TargetPath>bridge\Source code\ChessCompStompWithHacks\ChessCompStompWithHacksEngine\WorkerAI\legacy-ai-adapter.js</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ChessCompStompWithHacksEngine\WorkerAI\chess-ai-worker.js">
+      <TargetPath>bridge\Source code\ChessCompStompWithHacks\ChessCompStompWithHacksEngine\WorkerAI\chess-ai-worker.js</TargetPath>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <None Include="bridge.json" />
